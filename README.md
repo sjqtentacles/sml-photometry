@@ -46,12 +46,12 @@ a handful of fixed inputs (output is byte-identical under MLton and Poly/ML):
 Photometry worked example
 
 Luminous efficacy V(lambda) * 683 lm/W:
-  lambda = 555nm -> 679.5679 lm/W
+  lambda = 555nm -> 683.0000 lm/W
   lambda = 507nm -> 306.6670 lm/W
   lambda = 650nm -> 73.0810 lm/W
 
 Radiometric to photometric conversion (1 W at 555nm):
-  679.5679 lm
+  683.0000 lm
 
 Point-source illuminance (inverse square law, I = 100 cd):
   d = 1.0 m -> 100.000000 lux
@@ -74,7 +74,7 @@ Magnitude difference from flux ratio:
 
 ## Scope and limitations
 
-- CIE 1931 photopic V(λ) table uses 10 nm steps (380–780 nm) with linear interpolation.
+- CIE 1931 photopic V(λ) table uses 10 nm steps (380–780 nm) plus the 555 nm peak, with linear interpolation.
 - Does not model scotopic (night) vision or mesopic conditions.
 - Magnitude calculations use the Pogson scale; no bolometric correction or filter bandpasses.
 - No colour science (XYZ, chromaticity) — see sml-colorsci.
