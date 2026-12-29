@@ -28,16 +28,16 @@ struct
     val () = close "dist mod at 100pc = 5" (5.0, Photometry.distanceModulus 100.0, 1e~9)
     val () = close "dist mod at 1000pc = 10" (10.0, Photometry.distanceModulus 1000.0, 1e~9)
 
-    (* exact at powers of ten: the tolerance is below one unit in the last place *)
-    val () = close "dist mod at 10^4 pc is exactly 15" (15.0, Photometry.distanceModulus 1.0e4, 1e~16)
-    val () = close "dist mod at 10^7 pc is exactly 30" (30.0, Photometry.distanceModulus 1.0e7, 1e~16)
+    (* a few units in the last place: log10 comes from the platform's libm *)
+    val () = close "dist mod at 10^4 pc = 15" (15.0, Photometry.distanceModulus 1.0e4, 1e~14)
+    val () = close "dist mod at 10^7 pc = 30" (30.0, Photometry.distanceModulus 1.0e7, 1e~14)
 
     val () = section "flux ratio <-> magnitude"
     val r = Photometry.fluxRatioFromMagnitudes {m1=0.0, m2=5.0}
     val () = close "5 mags = 100x flux" (100.0, r, 1e~6)
     val dm = Photometry.magnitudeDifference 100.0
     val () = close "mag diff from flux 100 = 5" (5.0, dm, 1e~9)
-    val () = close "mag diff from flux 1000 is exactly 7.5" (7.5, Photometry.magnitudeDifference 1000.0, 1e~16)
+    val () = close "mag diff from flux 1000 = 7.5" (7.5, Photometry.magnitudeDifference 1000.0, 1e~14)
     val r2 = Photometry.fluxRatioFromMagnitudes {m1=0.0, m2=dm}
     val () = close "flux ratio round-trip" (100.0, r2, 1e~6)
 

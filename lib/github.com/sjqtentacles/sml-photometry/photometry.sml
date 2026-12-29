@@ -1,6 +1,6 @@
 structure Photometry :> PHOTOMETRY =
 struct
-  (* Math.log10, unlike ln x / ln 10, is exact at powers of ten *)
+  (* more accurate at powers of ten than ln x / ln 10 *)
   val log10 = Math.log10
 
   (* CIE 1931 photopic V(lambda): wavelength 380-780nm step 10nm, plus the
